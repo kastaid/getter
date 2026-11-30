@@ -4,9 +4,9 @@
 
 ARG PYTHON_IMAGE=python3.14-trixie-slim
 ARG UV_VERSION=0.13.10
-ARG FFMPEG_TAG=latest
-ARG FFMPEG_BUILD=n8.1-latest
-ARG FFMPEG_VARIANT=linux64-gpl-8.1
+ARG FFMPEG_TAG=autobuild-2026-07-31-14-10
+ARG FFMPEG_BUILD=n7.1.5-12-g1fdbca85aa
+ARG FFMPEG_VARIANT=linux64-gpl-7.1
 FROM debian:trixie-slim AS builder_ffmpeg
 ARG FFMPEG_TAG
 ARG FFMPEG_BUILD
@@ -25,7 +25,7 @@ RUN --mount=type=cache,target=/ffmpeg/cache,id=ffmpeg-dl \
         --dir=/ffmpeg/cache \
         --out=ffmpeg-${FFMPEG_BUILD}-${FFMPEG_VARIANT}.tar.xz \
         --allow-overwrite=false \
-        "https://github.com/BtbN/FFmpeg-Builds/releases/download/${FFMPEG_TAG}/ffmpeg-${FFMPEG_BUILD}-${FFMPEG_VARIANT}.tar.xz" \
+        "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/${FFMPEG_TAG}/ffmpeg-${FFMPEG_BUILD}-${FFMPEG_VARIANT}.tar.xz" \
     && mkdir /ffmpeg-bin \
     && tar -xf "$ARCHIVE" -C /ffmpeg-bin --strip-components=2 --wildcards "*/bin/ffmpeg" "*/bin/ffprobe"
 FROM ghcr.io/astral-sh/uv:${UV_VERSION}-${PYTHON_IMAGE}
